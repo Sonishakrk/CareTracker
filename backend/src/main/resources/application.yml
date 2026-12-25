@@ -2,7 +2,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/caretracker_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
   username: root
-  password: ${DB_PASSWORD}
+  password: ${DB_PASSWORD_PLACEHOLDER}
   jpa:
   hibernate:
     ddl-auto: validate
