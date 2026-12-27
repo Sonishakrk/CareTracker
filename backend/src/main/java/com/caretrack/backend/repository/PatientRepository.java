@@ -14,6 +14,6 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
 
     List<Patient> findByIntakeStatus(IntakeStatus intakeStatus);
 
-    List<Patient> findByLastNameContainingIgnoreCaseOrFirstNameContainingIgnoreCase(
+    List<Patient> findByLastNameOrFirstName(
             String lastName, String firstName);
 }
