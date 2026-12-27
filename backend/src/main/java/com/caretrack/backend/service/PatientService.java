@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.caretrack.backend.dto.PatientRequest;
 import com.caretrack.backend.dto.PatientResponse;
 import com.caretrack.backend.entity.Patient;
+import com.caretrack.backend.exception.ResourceNotFoundException;
 import com.caretrack.backend.model.IntakeStatus;
 import com.caretrack.backend.repository.PatientRepository;
 
@@ -23,7 +24,7 @@ public class PatientService {
 	
 	private Patient getPatientOrThrow(Long id) {
         return patientRepository.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Patient not found: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found: " + id));
     }
 
     private String normalizeEmail(String email) {
