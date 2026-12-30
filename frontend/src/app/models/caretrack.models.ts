@@ -26,11 +26,13 @@ export interface AppointmentResponse {
     patientId: number;
     patientName: string;
     providerName: string;
-    appointmentTime: string; // ISO LocalDateTime from backend
+    appointmentTime: string; 
     durationMinutes: number;
     reason: string;
     status: AppointmentStatus;
     createdAt: string;
+    notes: string;
+    scheduledAt: string;
 }
 
 export interface AppointmentRequest {

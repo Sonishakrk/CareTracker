@@ -83,9 +83,9 @@ export class Patients implements OnInit {
     const payload: PatientRequest = {
       firstName: raw.firstName.trim(),
       lastName: raw.lastName.trim(),
-      email: raw.email.trim() || undefined,
-      phone: raw.phone.trim() || undefined,
-      dateOfBirth: raw.dateOfBirth || undefined,
+      email: raw.email.trim(),
+      phone: raw.phone.trim(),
+      dateOfBirth: raw.dateOfBirth,
     };
 
     const editingId = this.editingPatientId();
