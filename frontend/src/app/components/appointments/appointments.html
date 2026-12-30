@@ -1,1 +1,190 @@
-<p>appointments works!</p>
+<div class="app-shell">
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="brand">
+                <span class="brand-icon">+</span>
+                <span class="brand-name">CareTrack</span>
+            </div>
+            <nav class="nav-links">
+                <a class="nav-link" routerLink="/patients" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    Patients
+                </a>
+                <a class="nav-link" routerLink="/appointments" routerLinkActive="active">
+                    Appointments
+                </a>
+                                            <a class="nav-link" routerLink="/providers" routerLinkActive="active">
+                                                Providers
+                                            </a>
+            </nav>
+        </div>
+        <div class="topbar-right">
+            <span class="user-role">CareTrack Workspace</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1>Appointments</h1>
+                <p class="subtitle">Schedule, filter, and update visit statuses</p>
+            </div>
+            <button type="button" class="btn btn-secondary" (click)="loadAppointments()" [disabled]="loading()">
+                Refresh
+            </button>
+        </div>
+
+        @if (errorMessage(); as message) {
+        <div class="error-banner" role="alert">
+            {{ message }}
+        </div>
+        }
+
+        <div class="layout">
+            <!-- Left Card: Create / Edit Appointment -->
+            <section class="card">
+                <h2 class="card-title">
+                    {{ editingAppointmentId() !== null ? 'Edit Appointment' : 'New Appointment' }}
+                </h2>
+
+                <form [formGroup]="form" (ngSubmit)="onSubmit()">
+                    <div class="field">
+                        <label for="patientId">Patient <span class="req">*</span></label>
+                        <select id="patientId" formControlName="patientId">
+                            <option value="">Select a patient...</option>
+                            @for (patient of patients(); track patient.id) {
+                            <option [value]="patient.id">
+                                {{ patient.firstName }} {{ patient.lastName }} (#{{ patient.id }})
+                            </option>
+                            }
+                        </select>
+                        @if (form.controls.patientId.touched && form.controls.patientId.invalid) {
+                        <small class="field-error">Patient is required.</small>
+                        }
+                    </div>
+
+                    <div class="field">
+                        <label for="scheduledAt">Date &amp; Time <span class="req">*</span></label>
+                        <input id="scheduledAt" type="datetime-local" formControlName="scheduledAt" />
+                        @if (form.controls.scheduledAt.touched && form.controls.scheduledAt.invalid) {
+                        <small class="field-error">Scheduled date and time are required.</small>
+                        }
+                    </div>
+
+                    <div class="field">
+                        <label for="status">Status <span class="req">*</span></label>
+                        <select id="status" formControlName="status">
+                            @for (status of statuses; track status) {
+                            <option [value]="status">{{ status }}</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="reason">Reason</label>
+                        <input id="reason" type="text" formControlName="reason" placeholder="e.g., Annual checkup" />
+                    </div>
+
+                    <div class="field">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" rows="3" formControlName="notes"
+                            placeholder="Optional visit notes"></textarea>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" class="btn btn-primary btn-full" [disabled]="saving()">
+                            {{ editingAppointmentId() !== null ? 'Update Appointment' : 'Create Appointment' }}
+                        </button>
+                        @if (editingAppointmentId() !== null) {
+                        <button type="button" class="btn btn-secondary" (click)="resetForm()">
+                            Cancel
+                        </button>
+                        }
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Card: Appointments List & Filters -->
+            <section class="card table-card">
+                <div class="card-header-row">
+                    <h2 class="card-title">
+                        Schedule <span class="badge">{{ appointments().length }}</span>
+                    </h2>
+
+                    <div class="filters">
+                        <select class="filter-select" [value]="selectedPatientFilter()"
+                            (change)="onPatientFilterChange($any($event.target).value)">
+                            <option value="">All patients</option>
+                            @for (patient of patients(); track patient.id) {
+                            <option [value]="patient.id">
+                                {{ patient.firstName }} {{ patient.lastName }}
+                            </option>
+                            }
+                        </select>
+
+                        <select class="filter-select" [value]="selectedStatusFilter()"
+                            (change)="onStatusFilterChange($any($event.target).value)">
+                            <option value="">All statuses</option>
+                            @for (status of statuses; track status) {
+                            <option [value]="status">{{ status }}</option>
+                            }
+                        </select>
+
+                        @if (selectedPatientFilter() || selectedStatusFilter()) {
+                        <button type="button" class="btn btn-secondary btn-sm" (click)="clearFilters()">
+                            Clear
+                        </button>
+                        }
+                    </div>
+                </div>
+
+                @if (loading()) {
+                <p class="muted">Loading appointments...</p>
+                } @else if (appointments().length === 0) {
+                <p class="muted">No appointments match the current filters.</p>
+                } @else {
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Patient</th>
+                                <th>Scheduled</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (appt of appointments(); track appt.id) {
+                            <tr>
+                                <td>{{ appt.id }}</td>
+                                <td>{{ patientLabel(appt.patientId) }}</td>
+                                <td>{{ appt.scheduledAt | date: 'medium' }}</td>
+                                <td>{{ appt.reason || '—' }}</td>
+                                <td>
+                                    <select class="status-select" [value]="appt.status"
+                                        (change)="updateStatus(appt, $any($event.target).value)">
+                                        @for (status of statuses; track status) {
+                                        <option [value]="status">{{ status }}</option>
+                                        }
+                                    </select>
+                                </td>
+                                <td class="col-actions">
+                                    <button type="button" class="btn-link" (click)="startEdit(appt)">
+                                        Edit
+                                    </button>
+                                    <button type="button" class="btn-link danger" (click)="deleteAppointment(appt)">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                }
+            </section>
+        </div>
+    </main>
+</div>

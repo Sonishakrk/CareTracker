@@ -1,0 +1,20 @@
+<div class="app-shell">
+    <header class="topbar">
+        <div class="topbar-left">
+            <div class="brand">
+                <span class="brand-icon">+</span>
+                <span class="brand-name">CareTrack</span>
+            </div>
+            <nav class="nav-links">
+                <a class="nav-link" routerLink="/patients" routerLinkActive="active"
+                    [routerLinkActiveOptions]="{ exact: true }">
+                    Patients
+                </a>
+                <a class="nav-link" routerLink="/appointments" routerLinkActive="active">
+                    Appointments
+                </a>
+                <a class="nav-link" routerLink="/providers" routerLinkActive="active">
+                    Providers
+                </a>
+            </nav>
+        </div>
