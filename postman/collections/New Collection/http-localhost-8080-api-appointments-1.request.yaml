@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments
+description: ""
+url: http://localhost:8080/api/appointments
+method: GET
+order: 3000

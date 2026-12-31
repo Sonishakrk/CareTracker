@@ -10,3 +10,7 @@ spring:
   properties:
     hibernate:
       format_sql: true
+caretrack:
+  auth:
+    admin-email: ${CARETRACK_ADMIN_EMAIL}
+    admin-password: ${CARETRACK_ADMIN_PASSWORD}

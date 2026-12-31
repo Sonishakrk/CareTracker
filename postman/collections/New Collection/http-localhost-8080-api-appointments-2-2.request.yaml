@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments/2
+description: ""
+url: http://localhost:8080/api/appointments/2
+method: PUT
+body:
+  type: json
+  content: '{"providerName":"Dr Surya Rai","appointmentTime":"2027-01-15T10:50:00","durationMinutes":100,"reason":"Coughing","status":"CHECKED_IN","patientId":2}'
+order: 7000
