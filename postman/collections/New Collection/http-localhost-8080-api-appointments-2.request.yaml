@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments
+description: ""
+url: http://localhost:8080/api/appointments?patientId=2
+method: GET
+queryParams:
+  patientId: "2"
+order: 4000

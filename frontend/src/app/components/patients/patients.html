@@ -20,6 +20,7 @@
         </div>
         <div class="topbar-right">
             <span class="user-role">CareTrack Workspace</span>
+            <button type="button" class="btn btn-secondary btn-sm" (click)="logout()">Sign out</button>
         </div>
     </header>
 
@@ -66,7 +67,7 @@
                     <div class="field">
                         <label for="email">Email <span class="req">*</span></label>
                         <input id="email" type="email" formControlName="email" placeholder="e.g., sonisha@example.com" />
-                        @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+                        @if (form.controls.email.touched && form.controls.email.invalid) {
                         <small class="field-error">Enter a valid email address.</small>
                         }
                     </div>
@@ -74,6 +75,9 @@
                     <div class="field">
                         <label for="phone">Phone <span class="req">*</span></label>
                         <input id="phone" type="tel" formControlName="phone" placeholder="e.g., (555) 019-2834" />
+                        @if (form.controls.phone.touched && form.controls.phone.invalid) {
+                        <small class="field-error">Enter a valid phone number.</small>
+                        }
                     </div>
 
                     <div class="field">

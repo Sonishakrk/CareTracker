@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments/2/status
+description: ""
+url: http://localhost:8080/api/appointments/2/status
+method: PATCH
+body:
+  type: json
+  content: |-
+    {
+        "status": "CHECKED_IN",
+        "id": 2
+    }
+order: 8000

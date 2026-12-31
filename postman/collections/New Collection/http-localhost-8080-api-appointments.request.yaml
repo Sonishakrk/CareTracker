@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments
+description: ""
+url: http://localhost:8080/api/appointments
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "patientId": 2,
+      "providerName": "Dr. Ananya Karki",
+      "appointmentTime": "2027-01-15T10:30:00",
+      "durationMinutes": 30,
+      "reason": "Routine follow-up",
+      "status": "SCHEDULED"
+    }
+order: 1000
