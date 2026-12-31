@@ -1,9 +1,0 @@
-spring:
-  datasource:
-    username: root
-    password: Tiger
-
-caretrack:
-  auth:
-    admin-email: admin@caretrack.com
-    admin-password: Tiger
