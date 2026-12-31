@@ -1,0 +1,11 @@
+$kind: http-request
+name: http://localhost:8080/api/appointments/2
+description: ""
+url: http://localhost:8080/api/appointments/2
+method: GET
+queryParams:
+  - key: id
+    value: null
+    disabled: true
+    description: ""
+order: 6000

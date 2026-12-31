@@ -1,10 +1,11 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PatientService } from '../../services/patient.service';
 import { ApiError, PatientRequest, PatientResponse } from '../../models/caretrack.models';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-patients',
@@ -16,6 +17,8 @@ import { ApiError, PatientRequest, PatientResponse } from '../../models/caretrac
 export class Patients implements OnInit {
   private readonly patientService = inject(PatientService);
   private readonly fb = inject(FormBuilder);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   readonly patients = signal<PatientResponse[]>([]);
   readonly searchQuery = signal<string>('');
@@ -44,8 +47,12 @@ export class Patients implements OnInit {
   readonly form = this.fb.nonNullable.group({
     firstName: ['', [Validators.required, Validators.maxLength(100)]],
     lastName: ['', [Validators.required, Validators.maxLength(100)]],
-    email: ['', [Validators.email]],
-    phone: [''],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(150)]],
+    phone: ['', [
+      Validators.required,
+      Validators.pattern(/^\+?[0-9][0-9\s().-]{6,24}$/),
+      Validators.maxLength(25),
+    ]],
     dateOfBirth: [''],
   });
 
@@ -71,6 +78,13 @@ export class Patients implements OnInit {
 
   onSearchChange(value: string): void {
     this.searchQuery.set(value);
+  }
+
+  logout(): void {
+    this.auth.logout().subscribe({
+      next: () => this.router.navigate(['/login']),
+      error: () => this.router.navigate(['/login']),
+    });
   }
 
   onSubmit(): void {
