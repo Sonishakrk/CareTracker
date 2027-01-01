@@ -67,6 +67,15 @@
     color: #64748b;
 }
 
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-right .btn {
+    margin-left: 0.75rem;
+}
+
 .page {
     max-width: 1200px;
     margin: 0 auto;

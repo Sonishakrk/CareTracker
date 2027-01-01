@@ -65,12 +65,20 @@
 .topbar-right {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
 }
 
 .user-role {
     font-size: 0.85rem;
     color: #64748b;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.topbar-right .btn {
+    margin-left: 0.75rem;
 }
 
 .page {
