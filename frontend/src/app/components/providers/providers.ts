@@ -24,6 +24,8 @@ export class Providers implements OnInit {
   readonly errorMessage = signal<string | null>(null);
   readonly successMessage = signal<string | null>(null);
   readonly uploadingProviderId = signal<number | null>(null);
+  readonly editingDepartmentId = signal<number | null>(null);
+  readonly departmentDraft = signal('');
 
   readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required]],
@@ -103,6 +105,35 @@ export class Providers implements OnInit {
         this.uploadingProviderId.set(null);
         this.errorMessage.set('Failed to upload provider picture.');
         input.value = '';
+      },
+    });
+  }
+
+  startDepartmentEdit(provider: ProviderResponse): void {
+    this.editingDepartmentId.set(provider.id);
+    this.departmentDraft.set(provider.department ?? '');
+  }
+
+  cancelDepartmentEdit(): void {
+    this.editingDepartmentId.set(null);
+    this.departmentDraft.set('');
+  }
+
+  saveDepartment(provider: ProviderResponse): void {
+    const department = this.departmentDraft().trim();
+    if (!department) return;
+
+    this.providerService.updateDepartment(provider.id, department).subscribe({
+      next: (updatedProvider) => {
+        this.providers.update((providers) =>
+          providers.map((current) =>
+            current.id === updatedProvider.id ? updatedProvider : current
+          )
+        );
+        this.cancelDepartmentEdit();
+      },
+      error: () => {
+        this.errorMessage.set('Failed to update provider department.');
       },
     });
   }

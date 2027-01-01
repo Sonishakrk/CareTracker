@@ -25,4 +25,8 @@ export class ProviderService {
         formData.append('picture', picture);
         return this.http.post<ProviderResponse>(`${this.baseUrl}/${id}/picture`, formData);
     }
+
+    updateDepartment(id: number, department: string): Observable<ProviderResponse> {
+        return this.http.put<ProviderResponse>(`${this.baseUrl}/${id}/department`, { department });
+    }
 }

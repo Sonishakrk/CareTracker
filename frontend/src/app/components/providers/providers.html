@@ -133,7 +133,21 @@
                                 </td>
                                 <td>{{ provider.fullName }}</td>
                                 <td>{{ provider.email }}</td>
-                                <td>{{ provider.department || '—' }}</td>
+                                <td>
+                                    @if (editingDepartmentId() === provider.id) {
+                                    <input class="department-input" type="text"
+                                        [value]="departmentDraft()"
+                                        (input)="departmentDraft.set($any($event.target).value)" />
+                                    <button type="button" class="btn-link"
+                                        (click)="saveDepartment(provider)">Save</button>
+                                    <button type="button" class="btn-link danger"
+                                        (click)="cancelDepartmentEdit()">Cancel</button>
+                                    } @else {
+                                    <span>{{ provider.department || '—' }}</span>
+                                    <button type="button" class="btn-link department-edit"
+                                        (click)="startDepartmentEdit(provider)">Edit</button>
+                                    }
+                                </td>
                             </tr>
                             }
                         </tbody>

@@ -1,6 +1,7 @@
 package com.caretrack.backend.controller;
 
 import com.caretrack.backend.dto.ProviderRequest;
+import com.caretrack.backend.dto.ProviderDepartmentUpdateRequest;
 import com.caretrack.backend.dto.ProviderDashboardResponse;
 import com.caretrack.backend.dto.ProviderResponse;
 import com.caretrack.backend.entity.UserAccount;
@@ -20,6 +21,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -53,7 +55,7 @@ public class ProviderController {
                 .filter(account -> "PROVIDER".equalsIgnoreCase(account.getRole()))
                 .map(account -> new ProviderResponse(
                         account.getId(),
-                        account.getFullName(),
+                        displayName(account),
                         account.getEmail(),
                         account.getProfilePicture(),
                         account.getDepartment()))
@@ -88,7 +90,7 @@ public class ProviderController {
 
         UserAccount account = repository.save(new UserAccount(
                 nextId,
-                request.fullName().trim(),
+                withDoctorPrefix(request.fullName()),
                 email,
                 passwordEncoder.encode(request.password()),
                 "PROVIDER"));
@@ -98,7 +100,7 @@ public class ProviderController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ProviderResponse(
                         account.getId(),
-                        account.getFullName(),
+                        displayName(account),
                         account.getEmail(),
                         account.getProfilePicture(),
                         account.getDepartment()));
@@ -135,9 +137,33 @@ public class ProviderController {
 
         return ResponseEntity.ok(new ProviderResponse(
                 account.getId(),
-                account.getFullName(),
+                displayName(account),
                 account.getEmail(),
                 account.getProfilePicture(),
                 account.getDepartment()));
+    }
+
+    @PutMapping("/{id}/department")
+    public ResponseEntity<ProviderResponse> updateDepartment(
+            @PathVariable Integer id,
+            @Valid @RequestBody ProviderDepartmentUpdateRequest request) {
+        UserAccount account = repository.findById(id).orElseThrow();
+        account.setDepartment(request.department().trim());
+        repository.save(account);
+        return ResponseEntity.ok(new ProviderResponse(
+                account.getId(),
+                displayName(account),
+                account.getEmail(),
+                account.getProfilePicture(),
+                account.getDepartment()));
+    }
+
+    private String displayName(UserAccount account) {
+        return withDoctorPrefix(account.getFullName());
+    }
+
+    private String withDoctorPrefix(String fullName) {
+        String name = fullName == null ? "" : fullName.trim();
+        return name.regionMatches(true, 0, "Dr.", 0, 3) ? name : "Dr. " + name;
     }
 }
