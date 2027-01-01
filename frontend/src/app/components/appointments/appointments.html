@@ -180,6 +180,10 @@
                                 <td>{{ appt.reason || '—' }}</td>
                                 <td>
                                     <select class="status-select"
+                                        [class.status-scheduled]="appt.status === 'SCHEDULED'"
+                                        [class.status-checked-in]="appt.status === 'CHECKED_IN'"
+                                        [class.status-completed]="appt.status === 'COMPLETED'"
+                                        [class.status-cancelled]="appt.status === 'CANCELLED'"
                                         (change)="updateStatus(appt, $any($event.target).value)">
                                         @for (status of statuses; track status) {
                                         <option [value]="status" [selected]="status === appt.status">

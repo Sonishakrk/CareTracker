@@ -231,27 +231,48 @@
 
 .table-wrapper {
     overflow-x: auto;
+    padding: 0.25rem;
 }
 
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0 0.65rem;
     font-size: 0.9rem;
 }
 
 th {
     text-align: left;
-    padding: 0.65rem 0.5rem;
+    padding: 0.35rem 0.75rem;
     color: #64748b;
     font-weight: 600;
     font-size: 0.82rem;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f8fafc;
+    background: transparent;
+    border: none;
+    white-space: nowrap;
 }
 
 td {
-    padding: 0.75rem 0.5rem;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 0.85rem 0.75rem;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: middle;
+}
+
+td:first-child {
+    border-left: 1px solid #e2e8f0;
+    border-radius: 10px 0 0 10px;
+}
+
+td:last-child {
+    border-right: 1px solid #e2e8f0;
+    border-radius: 0 10px 10px 0;
+}
+
+tbody tr:hover td {
+    background: #f8fafc;
+    border-color: #cbd5e1;
 }
 
 .col-actions {
@@ -259,17 +280,61 @@ td {
     text-align: right;
 }
 
+.status-select {
+    min-width: 112px;
+    padding: 0.38rem 1.8rem 0.38rem 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+}
+
+.status-scheduled {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.status-checked-in {
+    background: #fefce8;
+    color: #a16207;
+    border-color: #fde047;
+}
+
+.status-completed {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.status-cancelled {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
 .btn-link {
     background: none;
     border: none;
     color: #0f766e;
     cursor: pointer;
-    padding: 0 0.4rem;
+    padding: 0.35rem 0.45rem;
     font-weight: 500;
+    border-radius: 6px;
+}
+
+.btn-link:hover {
+    background: #ecfdf5;
 }
 
 .btn-link.danger {
     color: #b91c1c;
+}
+
+.btn-link.danger:hover {
+    background: #fef2f2;
 }
 
 .muted {
