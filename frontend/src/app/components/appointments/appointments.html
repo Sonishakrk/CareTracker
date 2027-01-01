@@ -161,7 +161,7 @@
                             <tr>
                                 <td>{{ appt.id }}</td>
                                 <td>{{ patientLabel(appt.patientId) }}</td>
-                                <td>{{ appt.scheduledAt | date: 'medium' }}</td>
+                                <td>{{ appt.appointmentTime | date: 'medium' }}</td>
                                 <td>{{ appt.reason || '—' }}</td>
                                 <td>
                                     <select class="status-select" [value]="appt.status"

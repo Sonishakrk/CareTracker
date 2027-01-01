@@ -163,7 +163,7 @@ export class Appointments implements OnInit {
     this.errorMessage.set(null);
     this.form.setValue({
       patientId: String(appt.patientId),
-      scheduledAt: this.toDatetimeLocal(appt.scheduledAt),
+      scheduledAt: this.toDatetimeLocal(appt.appointmentTime),
       status: appt.status,
       reason: appt.reason ?? '',
       notes: appt.notes ?? '',

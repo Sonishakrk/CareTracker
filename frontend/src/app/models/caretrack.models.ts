@@ -25,19 +25,18 @@ export interface AppointmentResponse {
     id: number;
     patientId: number;
     patientName: string;
-    providerName: string;
-    appointmentTime: string; 
+    providerName?: string;
+    appointmentTime: string;
     durationMinutes: number;
     reason: string;
     status: AppointmentStatus;
     createdAt: string;
     notes: string;
-    scheduledAt: string;
 }
 
 export interface AppointmentRequest {
     patientId: number;
-    providerName: string;
+    providerName?: string;
     appointmentTime: string;
     durationMinutes?: number;
     reason: string;
