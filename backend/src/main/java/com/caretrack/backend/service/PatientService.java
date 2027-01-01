@@ -52,7 +52,15 @@ public class PatientService {
     public PatientResponse findById(Long id) {
     	Patient patient = getPatientOrThrow(id);
     	return toResponse(patient);
-		
+	}
+
+	public List<PatientResponse> findByIds(List<Long> ids) {
+	    if (ids.isEmpty()) {
+	        return List.of();
+	    }
+	    return patientRepository.findAllById(ids).stream()
+	            .map(this::toResponse)
+	            .toList();
 	}
     
     public List<PatientResponse> findAll(IntakeStatus intakeStatus, String query) {

@@ -17,4 +17,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
             LocalDateTime end);
 
     List<Appointment> findAllByOrderByAppointmentTimeAsc();
+
+    List<Appointment> findByProviderNameOrderByAppointmentTimeAsc(String providerName);
 }

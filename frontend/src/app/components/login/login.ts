@@ -35,7 +35,9 @@ export class Login {
     const { email, password } = this.form.getRawValue();
 
     this.auth.login(email.trim(), password).subscribe({
-      next: () => this.router.navigate(['/patients']),
+      next: (user) => this.router.navigate([
+        user.role.toUpperCase() === 'PROVIDER' ? '/provider-dashboard' : '/patients'
+      ]),
       error: () => {
         this.errorMessage.set('Invalid email or password.');
         this.submitting.set(false);

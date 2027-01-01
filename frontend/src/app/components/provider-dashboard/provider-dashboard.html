@@ -1,0 +1,91 @@
+<div class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">+</span>
+            <span class="brand-name">CareTrack</span>
+        </div>
+        <div class="topbar-right">
+            <span class="user-role">Provider Workspace</span>
+            <button type="button" class="btn btn-secondary btn-sm" (click)="logout()">Sign out</button>
+        </div>
+    </header>
+
+    <main class="page">
+        <div class="page-header">
+            <div>
+                <h1>My Patients &amp; Appointments</h1>
+                <p class="subtitle">Patients and visits assigned to you</p>
+            </div>
+        </div>
+
+        @if (errorMessage(); as message) {
+        <div class="error-banner" role="alert">{{ message }}</div>
+        }
+
+        @if (loading()) {
+        <p class="muted">Loading your schedule...</p>
+        } @else {
+        <section class="card">
+            <h2 class="card-title">My Patients <span class="badge">{{ patients().length }}</span></h2>
+            @if (patients().length === 0) {
+            <p class="muted">No patients are currently assigned to you.</p>
+            } @else {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (patient of patients(); track patient.id) {
+                        <tr>
+                            <td>{{ patient.id }}</td>
+                            <td>{{ patient.firstName }} {{ patient.lastName }}</td>
+                            <td>{{ patient.email || '—' }}</td>
+                            <td>{{ patient.phone || '—' }}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </section>
+
+        <section class="card">
+            <h2 class="card-title">My Appointments <span class="badge">{{ appointments().length }}</span></h2>
+            @if (appointments().length === 0) {
+            <p class="muted">No appointments are currently scheduled for you.</p>
+            } @else {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Scheduled</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (appointment of appointments(); track appointment.id) {
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patientName || '—' }}</td>
+                            <td>{{ appointment.appointmentTime | date: 'medium' }}</td>
+                            <td>{{ appointment.reason || '—' }}</td>
+                            <td>{{ appointment.status }}</td>
+                        </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            }
+        </section>
+        }
+    </main>
+</div>

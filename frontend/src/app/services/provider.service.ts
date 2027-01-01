@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ProviderRequest, ProviderResponse } from '../models/caretrack.models';
+import { ProviderDashboard, ProviderRequest, ProviderResponse } from '../models/caretrack.models';
 
 @Injectable({ providedIn: 'root' })
 export class ProviderService {
@@ -14,5 +14,9 @@ export class ProviderService {
 
     create(provider: ProviderRequest): Observable<ProviderResponse> {
         return this.http.post<ProviderResponse>(this.baseUrl, provider);
+    }
+
+    getDashboard(): Observable<ProviderDashboard> {
+        return this.http.get<ProviderDashboard>(`${this.baseUrl}/dashboard`);
     }
 }

@@ -25,6 +25,11 @@ export interface ProviderRequest {
     password: string;
 }
 
+export interface ProviderDashboard {
+    patients: PatientResponse[];
+    appointments: AppointmentResponse[];
+}
+
 export interface PatientRequest {
     firstName: string;
     lastName: string;

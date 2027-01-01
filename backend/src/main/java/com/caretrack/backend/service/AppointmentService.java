@@ -50,6 +50,13 @@ public class AppointmentService {
         return toResponse(getAppointmentOrThrow(id));
     }
 
+    public List<AppointmentResponse> findByProviderName(String providerName) {
+        return appointmentRepository.findByProviderNameOrderByAppointmentTimeAsc(providerName)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
     @Transactional
     public AppointmentResponse create(AppointmentRequest request) {
         Patient patient = getPatientOrThrow(request.patientId());
