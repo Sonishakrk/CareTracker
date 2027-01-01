@@ -55,7 +55,8 @@ public class ProviderController {
                         account.getId(),
                         account.getFullName(),
                         account.getEmail(),
-                        account.getProfilePicture()))
+                        account.getProfilePicture(),
+                        account.getDepartment()))
                 .toList();
     }
 
@@ -91,13 +92,16 @@ public class ProviderController {
                 email,
                 passwordEncoder.encode(request.password()),
                 "PROVIDER"));
+        account.setDepartment(request.department().trim());
+        account = repository.save(account);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ProviderResponse(
                         account.getId(),
                         account.getFullName(),
                         account.getEmail(),
-                        account.getProfilePicture()));
+                        account.getProfilePicture(),
+                        account.getDepartment()));
     }
 
     @PostMapping("/{id}/picture")
@@ -133,6 +137,7 @@ public class ProviderController {
                 account.getId(),
                 account.getFullName(),
                 account.getEmail(),
-                account.getProfilePicture()));
+                account.getProfilePicture(),
+                account.getDepartment()));
     }
 }

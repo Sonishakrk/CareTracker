@@ -4,6 +4,7 @@ public record ProviderResponse(
         Integer id,
         String fullName,
         String email,
-        String profilePicture
+        String profilePicture,
+        String department
 ) {
 }

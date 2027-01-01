@@ -38,6 +38,7 @@ CREATE TABLE `users` (
   `role` varchar(45) NOT NULL DEFAULT 'ENUM(''ADMIN'',''STAFF'')',
   `created_at` varchar(45) NOT NULL,
   `profile_picture` varchar(500) DEFAULT NULL,
+  `department` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email_UNIQUE` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

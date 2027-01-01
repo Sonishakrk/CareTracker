@@ -29,6 +29,7 @@ export class Providers implements OnInit {
     fullName: ['', [Validators.required]],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]],
+    department: ['', [Validators.required]],
   });
 
   ngOnInit(): void {

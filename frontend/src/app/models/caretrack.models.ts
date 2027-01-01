@@ -18,12 +18,14 @@ export interface ProviderResponse {
     fullName: string;
     email: string;
     profilePicture?: string;
+    department: string;
 }
 
 export interface ProviderRequest {
     fullName: string;
     email: string;
     password: string;
+    department: string;
 }
 
 export interface ProviderDashboard {

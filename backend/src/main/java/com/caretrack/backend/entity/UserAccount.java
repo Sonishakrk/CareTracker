@@ -29,6 +29,9 @@ public class UserAccount {
     @Column(name = "profile_picture", length = 500)
     private String profilePicture;
 
+    @Column(length = 100)
+    private String department;
+
     protected UserAccount() {
     }
 
@@ -67,5 +70,13 @@ public class UserAccount {
 
     public void setProfilePicture(String profilePicture) {
         this.profilePicture = profilePicture;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
     }
 }

@@ -66,6 +66,15 @@
                     </div>
 
                     <div class="field">
+                        <label for="department">Department <span class="req">*</span></label>
+                        <input id="department" type="text" formControlName="department"
+                            placeholder="e.g., Cardiology" />
+                        @if (form.controls.department.touched && form.controls.department.invalid) {
+                        <small class="field-error">Department is required.</small>
+                        }
+                    </div>
+
+                    <div class="field">
                         <label for="password">Temporary Password <span class="req">*</span></label>
                         <input id="password" type="password" formControlName="password" />
                         @if (form.controls.password.touched && form.controls.password.invalid) {
@@ -101,6 +110,7 @@
                                 <th>Photo</th>
                                 <th>Name</th>
                                 <th>Email</th>
+                                <th>Department</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -123,6 +133,7 @@
                                 </td>
                                 <td>{{ provider.fullName }}</td>
                                 <td>{{ provider.email }}</td>
+                                <td>{{ provider.department || '—' }}</td>
                             </tr>
                             }
                         </tbody>
