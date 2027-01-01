@@ -17,6 +17,7 @@ export interface ProviderResponse {
     id: number;
     fullName: string;
     email: string;
+    profilePicture?: string;
 }
 
 export interface ProviderRequest {

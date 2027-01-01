@@ -247,6 +247,33 @@ table {
     font-size: 0.9rem;
 }
 
+.provider-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ccfbf1, #e0f2fe);
+    color: #0f766e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 2px rgba(15, 118, 110, 0.12);
+}
+
+.provider-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.picture-input {
+    display: block;
+    max-width: 150px;
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+}
+
 th {
     text-align: left;
     padding: 0.65rem 0.5rem;

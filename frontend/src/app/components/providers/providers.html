@@ -98,6 +98,7 @@
                         <thead>
                             <tr>
                                 <th>ID</th>
+                                <th>Photo</th>
                                 <th>Name</th>
                                 <th>Email</th>
                             </tr>
@@ -106,6 +107,20 @@
                             @for (provider of providers(); track provider.id) {
                             <tr>
                                 <td>{{ provider.id }}</td>
+                                <td>
+                                    <div class="provider-avatar">
+                                        @if (provider.profilePicture) {
+                                        <img [src]="'http://localhost:8080' + provider.profilePicture"
+                                            [alt]="provider.fullName" />
+                                        } @else {
+                                        <span>{{ initials(provider.fullName) }}</span>
+                                        }
+                                    </div>
+                                    <input class="picture-input" type="file" accept="image/*"
+                                        [attr.aria-label]="'Upload picture for ' + provider.fullName"
+                                        [disabled]="uploadingProviderId() === provider.id"
+                                        (change)="uploadPicture(provider, $event)" />
+                                </td>
                                 <td>{{ provider.fullName }}</td>
                                 <td>{{ provider.email }}</td>
                             </tr>

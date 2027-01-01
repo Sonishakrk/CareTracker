@@ -19,4 +19,10 @@ export class ProviderService {
     getDashboard(): Observable<ProviderDashboard> {
         return this.http.get<ProviderDashboard>(`${this.baseUrl}/dashboard`);
     }
+
+    uploadPicture(id: number, picture: File): Observable<ProviderResponse> {
+        const formData = new FormData();
+        formData.append('picture', picture);
+        return this.http.post<ProviderResponse>(`${this.baseUrl}/${id}/picture`, formData);
+    }
 }

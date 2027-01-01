@@ -26,6 +26,9 @@ public class UserAccount {
     @Column(name = "created_at", nullable = false, length = 45)
     private String createdAt;
 
+    @Column(name = "profile_picture", length = 500)
+    private String profilePicture;
+
     protected UserAccount() {
     }
 
@@ -56,5 +59,13 @@ public class UserAccount {
 
     public String getRole() {
         return role;
+    }
+
+    public String getProfilePicture() {
+        return profilePicture;
+    }
+
+    public void setProfilePicture(String profilePicture) {
+        this.profilePicture = profilePicture;
     }
 }

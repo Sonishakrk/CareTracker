@@ -8,6 +8,11 @@ import com.caretrack.backend.repository.UserAccountRepository;
 import com.caretrack.backend.service.AppointmentService;
 import com.caretrack.backend.service.PatientService;
 import jakarta.validation.Valid;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +23,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/providers")
@@ -46,7 +54,8 @@ public class ProviderController {
                 .map(account -> new ProviderResponse(
                         account.getId(),
                         account.getFullName(),
-                        account.getEmail()))
+                        account.getEmail(),
+                        account.getProfilePicture()))
                 .toList();
     }
 
@@ -84,6 +93,46 @@ public class ProviderController {
                 "PROVIDER"));
 
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new ProviderResponse(account.getId(), account.getFullName(), account.getEmail()));
+                .body(new ProviderResponse(
+                        account.getId(),
+                        account.getFullName(),
+                        account.getEmail(),
+                        account.getProfilePicture()));
+    }
+
+    @PostMapping("/{id}/picture")
+    public ResponseEntity<ProviderResponse> uploadPicture(
+            @PathVariable Integer id,
+            @RequestParam("picture") MultipartFile picture) throws IOException {
+        if (picture.isEmpty()) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        String contentType = picture.getContentType();
+        if (contentType == null || !contentType.startsWith("image/")) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        String extension = switch (contentType) {
+            case "image/png" -> ".png";
+            case "image/gif" -> ".gif";
+            case "image/webp" -> ".webp";
+            default -> ".jpg";
+        };
+
+        Path uploadDirectory = Paths.get("uploads/providers");
+        Files.createDirectories(uploadDirectory);
+        String filename = UUID.randomUUID() + extension;
+        Files.copy(picture.getInputStream(), uploadDirectory.resolve(filename));
+
+        UserAccount account = repository.findById(id).orElseThrow();
+        account.setProfilePicture("/uploads/providers/" + filename);
+        repository.save(account);
+
+        return ResponseEntity.ok(new ProviderResponse(
+                account.getId(),
+                account.getFullName(),
+                account.getEmail(),
+                account.getProfilePicture()));
     }
 }
