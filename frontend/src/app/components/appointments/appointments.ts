@@ -5,6 +5,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AppointmentService } from '../../services/appointment.service';
 import { PatientService } from '../../services/patient.service';
+import { ProviderService } from '../../services/provider.service';
 import { AuthService } from '../../services/auth.service';
 import {
   ApiError,
@@ -12,6 +13,7 @@ import {
   AppointmentResponse,
   AppointmentStatus,
   PatientResponse,
+  ProviderResponse,
 } from '../../models/caretrack.models';
 
 export const APPOINTMENT_STATUSES: readonly AppointmentStatus[] = [
@@ -31,6 +33,7 @@ export const APPOINTMENT_STATUSES: readonly AppointmentStatus[] = [
 export class Appointments implements OnInit {
   private readonly appointmentService = inject(AppointmentService);
   private readonly patientService = inject(PatientService);
+  private readonly providerService = inject(ProviderService);
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -38,6 +41,7 @@ export class Appointments implements OnInit {
   readonly statuses = APPOINTMENT_STATUSES;
   readonly appointments = signal<AppointmentResponse[]>([]);
   readonly patients = signal<PatientResponse[]>([]);
+  readonly providers = signal<ProviderResponse[]>([]);
   readonly selectedPatientFilter = signal<string>('');
   readonly selectedStatusFilter = signal<string>('');
   readonly loading = signal<boolean>(false);
@@ -55,6 +59,7 @@ export class Appointments implements OnInit {
 
   readonly form = this.fb.nonNullable.group({
     patientId: ['', [Validators.required]],
+    providerName: ['', [Validators.required]],
     scheduledAt: ['', [Validators.required]],
     status: ['SCHEDULED' as AppointmentStatus, [Validators.required]],
     reason: ['', [Validators.maxLength(255)]],
@@ -63,6 +68,7 @@ export class Appointments implements OnInit {
 
   ngOnInit(): void {
     this.loadPatients();
+    this.loadProviders();
     this.loadAppointments();
   }
 
@@ -71,6 +77,15 @@ export class Appointments implements OnInit {
       next: (data) => this.patients.set(data),
       error: (err: HttpErrorResponse) => {
         this.errorMessage.set(this.extractErrorMessage(err, 'Failed to load patients.'));
+      },
+    });
+  }
+
+  loadProviders(): void {
+    this.providerService.getAll().subscribe({
+      next: (data) => this.providers.set(data),
+      error: (err: HttpErrorResponse) => {
+        this.errorMessage.set(this.extractErrorMessage(err, 'Failed to load providers.'));
       },
     });
   }
@@ -133,7 +148,7 @@ export class Appointments implements OnInit {
       appointmentTime: raw.scheduledAt,
       status: raw.status,
       reason: raw.reason.trim() ?? '',
-      providerName: ''
+      providerName: raw.providerName
     };
 
     const editingId = this.editingAppointmentId();
@@ -163,6 +178,7 @@ export class Appointments implements OnInit {
     this.errorMessage.set(null);
     this.form.setValue({
       patientId: String(appt.patientId),
+      providerName: appt.providerName ?? '',
       scheduledAt: this.toDatetimeLocal(appt.appointmentTime),
       status: appt.status,
       reason: appt.reason ?? '',
@@ -171,10 +187,32 @@ export class Appointments implements OnInit {
   }
 
   updateStatus(appt: AppointmentResponse, status: AppointmentStatus): void {
+    const previousStatus = appt.status;
     this.errorMessage.set(null);
-    this.appointmentService.updateStatus(appt.id, status ).subscribe({
-      next: () => this.loadAppointments(),
+
+    this.appointments.update((appointments) =>
+      appointments.map((appointment) =>
+        appointment.id === appt.id ? { ...appointment, status } : appointment
+      )
+    );
+
+    this.appointmentService.updateStatus(appt.id, status).subscribe({
+      next: (updatedAppointment) => {
+        this.appointments.update((appointments) =>
+          appointments.map((appointment) =>
+            appointment.id === updatedAppointment.id ? updatedAppointment : appointment
+          )
+        );
+        this.loadAppointments();
+      },
       error: (err: HttpErrorResponse) => {
+        this.appointments.update((appointments) =>
+          appointments.map((appointment) =>
+            appointment.id === appt.id
+              ? { ...appointment, status: previousStatus }
+              : appointment
+          )
+        );
         this.errorMessage.set(this.extractErrorMessage(err, 'Failed to update status.'));
       },
     });
@@ -202,6 +240,7 @@ export class Appointments implements OnInit {
     this.editingAppointmentId.set(null);
     this.form.reset({
       patientId: '',
+      providerName: '',
       scheduledAt: '',
       status: 'SCHEDULED',
       reason: '',

@@ -1,0 +1,18 @@
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { ProviderRequest, ProviderResponse } from '../models/caretrack.models';
+
+@Injectable({ providedIn: 'root' })
+export class ProviderService {
+    private readonly http = inject(HttpClient);
+    private readonly baseUrl = 'http://localhost:8080/api/providers';
+
+    getAll(): Observable<ProviderResponse[]> {
+        return this.http.get<ProviderResponse[]>(this.baseUrl);
+    }
+
+    create(provider: ProviderRequest): Observable<ProviderResponse> {
+        return this.http.post<ProviderResponse>(this.baseUrl, provider);
+    }
+}

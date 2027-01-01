@@ -4,6 +4,55 @@
             <div class="brand">
                 <span class="brand-icon">+</span>
                 <span class="brand-name">CareTrack</span>
+                <main class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Providers</h1>
+                            <p class="subtitle">Manage provider accounts available for appointments</p>
+                        </div>
+                    </div>
+
+                    @if (errorMessage(); as message) {
+                    <div class="error-banner" role="alert">{{ message }}</div>
+                    }
+                    @if (successMessage(); as message) {
+                    <div class="success-banner" role="status">{{ message }}</div>
+                    }
+
+                    <section class="card">
+                        <h2 class="card-title">Add Provider</h2>
+                        <form [formGroup]="form" (ngSubmit)="createProvider()">
+                            <div class="field">
+                                <label for="fullName">Full name</label>
+                                <input id="fullName" type="text" formControlName="fullName" />
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" formControlName="email" />
+                            </div>
+                            <div class="field">
+                                <label for="password">Temporary password</label>
+                                <input id="password" type="password" formControlName="password" />
+                            </div>
+                            <button type="submit" class="btn btn-primary" [disabled]="saving()">Create provider</button>
+                        </form>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="card-title">Available providers</h2>
+                        @if (loading()) {
+                        <p class="muted">Loading providers...</p>
+                        } @else if (providers().length === 0) {
+                        <p class="muted">No providers have been added yet.</p>
+                        } @else {
+                        <ul>
+                            @for (provider of providers(); track provider.id) {
+                            <li>{{ provider.fullName }} — {{ provider.email }}</li>
+                            }
+                        </ul>
+                        }
+                    </section>
+                </main>
             </div>
             <nav class="nav-links">
                 <a class="nav-link" routerLink="/patients" routerLinkActive="active"

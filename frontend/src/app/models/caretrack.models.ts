@@ -13,6 +13,18 @@ export interface PatientResponse {
     dateOfBirth?: string;
 }
 
+export interface ProviderResponse {
+    id: number;
+    fullName: string;
+    email: string;
+}
+
+export interface ProviderRequest {
+    fullName: string;
+    email: string;
+    password: string;
+}
+
 export interface PatientRequest {
     firstName: string;
     lastName: string;
